@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Boxing Reaction Game</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: black;
+      color: white;
+    }
+    #target {
+      width: 100px;
+      height: 100px;
+      background: red;
+      border-radius: 50%;
+      margin: 50px auto;
+      display: none;
+      cursor: pointer;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-top: 20px;
+      border-radius: 10px;
+      border: none;
+      background: red;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🥊 Boxing Reaction Game</h1>
+  <p>Click the target as fast as you can!</p>
+  <h2>Score: <span id="score">0</span></h2>
+  <div id="target" onclick="hitTarget()"></div>
+  <button onclick="startGame()">Start Game</button>
+
+  <script>
+    let score = 0;
+    let gameTime = 10; // seconds
+    let target = document.getElementById("target");
+
+    function startGame() {
+      score = 0;
+      document.getElementById("score").innerText = score;
+      let timeLeft = gameTime;
+      target.style.display = "block";
+
+      let interval = setInterval(() => {
+        // Random position
+        target.style.top = Math.floor(Math.random() * 300) + "px";
+        target.style.left = Math.floor(Math.random() * 80) + "%";
+        timeLeft--;
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          target.style.display = "none";
+          alert("Time up! Your score: " + score);
+        }
+      }, 800); // target moves every 0.8 seconds
+    }
+
+    function hitTarget() {
+      score++;
+      document.getElementById("score").innerText = score;
+    }
+  </script>
+
+</body>
+</html>
